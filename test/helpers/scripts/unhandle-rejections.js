@@ -24,5 +24,5 @@ logger.rejections.handle();
 logger.rejections.unhandle();
 
 setTimeout(function () {
-  Promise.reject(new Error('OH NOES! It rejected!'));
+  Promise.reject(new Error('OH NOES! It rejected!')).catch(() => {});
 }, 200);
