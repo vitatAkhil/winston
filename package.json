@@ -26,7 +26,7 @@
 	"dependencies": {
 		"@colors/colors": "^1.6.0",
 		"@dabh/diagnostics": "^2.0.8",
-		"async": "^3.2.3",
+		"async": "^3.2.6",
 		"is-stream": "^2.0.0",
 		"logform": "^2.7.0",
 		"one-time": "^1.0.0",
