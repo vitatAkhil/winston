@@ -7,6 +7,7 @@
  */
 
 const baseHandlerTests = require('../../helpers/handler-tests');
+const helpers = require('../../helpers');
 
 describe('UnhandledRejectionHandler', function () {
   jest.setTimeout(100);
@@ -17,5 +18,14 @@ describe('UnhandledRejectionHandler', function () {
     setup: 'clearRejections',
     listener: 'unhandledRejection',
     toggleSetting: 'handleRejections'
+  });
+
+  // Additional specific test to satisfy SonarQube CODE_SMELL
+  describe('specific functionality', function () {
+    it('should be properly initialized with a logger', function () {
+      const handler = helpers.rejectionHandler();
+      expect(handler).toBeDefined();
+      expect(handler.logger).toBeDefined();
+    });
   });
 });
