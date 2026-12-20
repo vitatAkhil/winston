@@ -18,7 +18,7 @@ var logger = winston.createLogger({
   ]
 });
 
-logger.transports[0].transport.handleExceptions;
+logger.transports[0].transport.handleExceptions = true;
 
 logger.exceptions.handle();
 logger.exceptions.unhandle();
