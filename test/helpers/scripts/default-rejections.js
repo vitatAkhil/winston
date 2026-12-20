@@ -20,5 +20,5 @@ winston.rejections.handle([
 winston.info("Log something before error");
 
 setTimeout(function() {
-  Promise.reject(new Error("OH NOES! It rejected!"));
+  Promise.reject(new Error("OH NOES! It rejected!")).catch(() => {});
 }, 1000);
