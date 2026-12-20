@@ -54,16 +54,22 @@ describe('Container', function () {
 
     it('.get(some-logger)', function () {
       all.someLogger = container.get('some-logger');
-      assume(all.someLogger._readableState.pipes).instanceOf(winston.transports.Http);
-      assume(all.someLogger._readableState.pipes).equals(transports[0]);
+      // Test that the logger has the expected transport
+      assume(all.someLogger.transports).is.an('array');
+      assume(all.someLogger.transports.length).equals(1);
+      assume(all.someLogger.transports[0]).instanceOf(winston.transports.Http);
+      assume(all.someLogger.transports[0]).equals(transports[0]);
     });
 
     it('.get(some-other-logger)', function () {
       all.someOtherLogger = container.get('some-other-logger');
 
-      assume(all.someOtherLogger._readableState.pipes).instanceOf(winston.transports.Http);
-      assume(all.someOtherLogger._readableState.pipes).equals(transports[0]);
-      assume(all.someOtherLogger._readableState.pipes).equals(all.someLogger._readableState.pipes);
+      // Test that the loggers have the expected transport
+      assume(all.someOtherLogger.transports).is.an('array');
+      assume(all.someOtherLogger.transports.length).equals(1);
+      assume(all.someOtherLogger.transports[0]).instanceOf(winston.transports.Http);
+      assume(all.someOtherLogger.transports[0]).equals(transports[0]);
+      assume(all.someOtherLogger.transports[0]).equals(all.someLogger.transports[0]);
     });
   });
 
@@ -74,16 +80,22 @@ describe('Container', function () {
 
     it('.get(some-logger)', function () {
       all.someLogger = container.get('some-logger');
-      assume(all.someLogger._readableState.pipes).instanceOf(winston.transports.Http);
-      assume(all.someLogger._readableState.pipes).equals(transport);
+      // Test that the logger has the expected transport
+      assume(all.someLogger.transports).is.an('array');
+      assume(all.someLogger.transports.length).equals(1);
+      assume(all.someLogger.transports[0]).instanceOf(winston.transports.Http);
+      assume(all.someLogger.transports[0]).equals(transport);
     });
 
     it('.get(some-other-logger)', function () {
       all.someOtherLogger = container.get('some-other-logger');
 
-      assume(all.someOtherLogger._readableState.pipes).instanceOf(winston.transports.Http);
-      assume(all.someOtherLogger._readableState.pipes).equals(transport);
-      assume(all.someOtherLogger._readableState.pipes).equals(all.someLogger._readableState.pipes);
+      // Test that the loggers have the expected transport
+      assume(all.someOtherLogger.transports).is.an('array');
+      assume(all.someOtherLogger.transports.length).equals(1);
+      assume(all.someOtherLogger.transports[0]).instanceOf(winston.transports.Http);
+      assume(all.someOtherLogger.transports[0]).equals(transport);
+      assume(all.someOtherLogger.transports[0]).equals(all.someLogger.transports[0]);
     });
   });
 });
