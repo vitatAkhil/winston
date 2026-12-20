@@ -18,8 +18,6 @@ var logger = winston.createLogger({
   ]
 });
 
-logger.transports[0].transport.handleRejections;
-
 logger.rejections.handle();
 logger.rejections.unhandle();
 
