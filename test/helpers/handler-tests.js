@@ -23,7 +23,8 @@ module.exports = function ({ helper, listener, name, setup, toggleSetting }) {
     it(`new ${name}()`, function () {
       assume(function () {
         // eslint-disable-next-line no-new
-        new winston[name]();
+        const handler = new winston[name]();
+        return handler;
       }).throws(/Logger is required/);
     });
 
